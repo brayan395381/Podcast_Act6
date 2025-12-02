@@ -1,0 +1,220 @@
+<!doctype html> 
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Reproductor estilo Podcast</title>
+  <style>
+    :root{
+      --bg:#0b0b0c; --card:#0f1112; --muted:#9aa0a6; --accent:#ffffff;
+      --accent-2:#1db954;
+      font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+    html,body{height:100%;margin:0;background:var(--bg);color:var(--accent)}
+    .wrap{max-width:420px;margin:28px auto;padding:18px;box-sizing:border-box}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius:14px;padding:16px;box-shadow:0 6px 18px rgba(0,0,0,0.6)}
+    .thumb{height:190px;border-radius:10px;background:#222;overflow:hidden;position:relative}
+    .thumb img{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(100%)}
+    .overlay-title{position:absolute;left:14px;top:10px;color:var(--accent);font-weight:700;font-size:18px}
+    .meta{display:flex;align-items:center;gap:12px;margin-top:14px}
+    .icon-circle{width:44px;height:44px;border-radius:8px;background:#111;display:flex;align-items:center;justify-content:center}
+    .title-block{flex:1}
+    .title-block h3{margin:0;font-size:16px}
+    .title-block p{margin:2px 0 0 0;color:var(--muted);font-size:13px}
+    .progress{height:6px;background:#222;margin-top:14px;border-radius:6px;position:relative;cursor:pointer}
+    .progress > div{height:100%;background:var(--accent-2);width:0;border-radius:6px}
+    .time-row{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;margin-top:6px}
+    .controls{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:14px}
+    .btn{background:transparent;border:0;color:var(--accent);font-size:18px;padding:8px;border-radius:50%;cursor:pointer}
+    .btn.big{width:64px;height:64px;background:linear-gradient(180deg,#fff0, #ffffff0a);border-radius:50%;display:flex;align-items:center;justify-content:center}
+    .small-row{display:flex;justify-content:space-between;align-items:center;margin-top:12px}
+    .left-tools{display:flex;gap:12px}
+    .right-tools{display:flex;gap:10px}
+    .footer-icons{display:flex;gap:14px;justify-content:flex-end;margin-top:8px;color:var(--muted)}
+    .spinner{border-radius:50%;width:28px;height:28px;border:3px solid #222;border-top-color:var(--accent-2);animation:spin 1s linear infinite}
+    @keyframes spin{to{transform:rotate(360deg)}}
+    @media (max-width:420px){.wrap{padding:12px}}
+
+    .info-block{
+      background:var(--card);
+      margin-top:20px;
+      padding:16px;
+      border-radius:12px;
+      box-shadow:0 4px 14px rgba(0,0,0,0.5);
+      line-height:1.4;
+    }
+    .info-block h3{
+      margin:0 0 8px 0;
+      font-size:18px;
+      color:var(--accent);
+      font-weight:700;
+    }
+    .info-block p{
+      margin:0;
+      color:var(--muted);
+      font-size:14px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+
+    <!-- TÍTULO -->
+    <h2 style="text-align:center;margin:0 0 12px 0;font-size:20px;font-weight:700;color:var(--accent);">
+      Entre la Historia y la Leyenda
+    </h2>
+
+    <div class="card">
+
+      <div class="thumb" id="thumbArea">
+        <div id="playerThumb" style="width:100%;height:100%;border-radius:10px;overflow:hidden;"></div>
+        <div class="overlay-title"><strong id="podTitle"></strong></div>
+      </div>
+
+      <div class="meta">
+        <div class="icon-circle">🎧</div>
+        <div class="title-block">
+          <h3 id="trackTitle">Cargando título...</h3>
+          <p id="trackAuthor">Entre la Historia y la Leyenda</p>
+        </div>
+        <div style="width:36px;height:36px;border-radius:10px;border:1px solid #222;display:flex;align-items:center;justify-content:center;">+</div>
+      </div>
+
+      <div class="progress" id="progressBar"><div id="progressFill"></div></div>
+      <div class="time-row"><span id="currentTime">0:00</span><span id="duration">0:00</span></div>
+
+      <div class="controls">
+        <button class="btn" id="rew15">⟲15</button>
+        <button class="btn big" id="playBtn">►</button>
+        <button class="btn" id="fwd15">15⟳</button>
+      </div>
+
+      <div class="small-row">
+        <div class="left-tools">
+          <div id="speed">1x</div>
+        </div>
+        <div class="right-tools">
+          <div class="footer-icons">🔗 ⋯</div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="info-block">
+      <h3>Sobre este episodio</h3>
+      <p>
+        En este episodio de Entre la Historia y la Leyenda exploramos la vida de Pancho Villa después de la Revolución, desde su retiro en el Rancho de Canutillo hasta su trágico asesinato en 1923. Descubre cómo pasó de general temido a símbolo popular, y cómo entre 1920 y 1940 nació la leyenda que hoy sigue inspirando al pueblo mexicano.
+      </p>
+    </div>
+
+    <div class="info-block">
+      <h3>Acerca del podcast</h3>
+      <p>
+        Elaborado por:<br>
+        • Brayan Antonio González Vera<br>
+        • Daniel Sánchez Pech<br>
+        • Luis Arcángel Medina Gala<br><br>
+        Escuela Conalep Cancún 2 — Modalidad Dual<br>
+        Actividad 6 - 3.2.1
+      </p>
+    </div>
+
+  </div>
+
+  <script src="https://www.youtube.com/iframe_api"></script>
+
+  <script>
+    let player;
+
+    const playBtn = document.getElementById('playBtn');
+    const rew15 = document.getElementById('rew15');
+    const fwd15 = document.getElementById('fwd15');
+
+    const progressBar = document.getElementById('progressFill');
+    const currentTimeEl = document.getElementById('currentTime');
+    const durationEl = document.getElementById('duration');
+
+    // Cambia aquí el ID del video
+    function onYouTubeIframeAPIReady() {
+      createPlayer("n4MRq5iC4VI");
+    }
+
+    function createPlayer(videoId){
+      if(player && player.destroy) player.destroy();
+
+      player = new YT.Player('playerThumb', {
+        height: '190',
+        width: '100%',
+        videoId: videoId,
+        playerVars: {playsinline:1,controls:1,rel:0,modestbranding:1},
+        events: {
+          'onReady': onPlayerReady,
+          'onStateChange': onPlayerStateChange
+        }
+      });
+    }
+
+    function onPlayerReady(event){
+      updateDuration();
+
+      const data = player.getVideoData();
+      if(data){
+        document.getElementById('trackTitle').textContent = data.title;
+        document.getElementById('podTitle').textContent = data.title;
+      }
+    }
+
+    function onPlayerStateChange(e){
+      if(e.data==YT.PlayerState.PLAYING){
+        playBtn.textContent = '❚❚';
+      } else {
+        playBtn.textContent = '►';
+      }
+    }
+
+    function updateDuration(){
+      const d = Math.floor(player.getDuration()||0);
+      durationEl.textContent = formatTime(d);
+    }
+
+    function formatTime(secs){
+      secs = Math.floor(secs||0);
+      const m = Math.floor(secs/60);
+      const s = secs%60;
+      return m+':'+(s<10?'0'+s:s);
+    }
+
+    setInterval(()=>{
+      if(player && player.getDuration){
+        const d = player.getDuration();
+        const t = player.getCurrentTime();
+        progressBar.style.width = ((t/d)*100)+'%';
+        currentTimeEl.textContent = formatTime(t);
+        durationEl.textContent = formatTime(d);
+      }
+    },500);
+
+    playBtn.addEventListener('click', ()=>{
+      if(player.getPlayerState()===YT.PlayerState.PLAYING) player.pauseVideo();
+      else player.playVideo();
+    });
+
+    rew15.addEventListener('click', ()=>{
+      player.seekTo(Math.max(0, player.getCurrentTime()-15), true);
+    });
+
+    fwd15.addEventListener('click', ()=>{
+      player.seekTo(player.getCurrentTime()+15, true);
+    });
+
+    document.getElementById('progressBar').addEventListener('click', function(e){
+      const rect = this.getBoundingClientRect();
+      const pct = (e.clientX - rect.left) / rect.width;
+      const t = player.getDuration()*pct;
+      player.seekTo(t,true);
+    });
+  </script>
+
+</body>
+</html>
